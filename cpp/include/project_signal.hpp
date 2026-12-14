@@ -3,14 +3,14 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
-namespace signal {
+namespace project_signal {
 enum State { TODO, IN_PROGRESS, BLOCKED, DONE };
 struct Task { State state; int due_year,due_month,due_day; bool has_due; };
 struct Issue { std::size_t index; std::string kind; };
 struct Result { std::size_t total,done,blocked,overdue; int score; std::vector<Issue> issues; };
 inline bool leap(int y){return y%4==0&&(y%100!=0||y%400==0);}
 inline bool valid_date(int y,int m,int d){
- if(y<1||m<1||m>12||d<1)return false;
+ if(y<1||y>9999||m<1||m>12||d<1)return false;
  const int days[]={31,leap(y)?29:28,31,30,31,30,31,31,30,31,30,31};
  return d<=days[m-1];
 }
