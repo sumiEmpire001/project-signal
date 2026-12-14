@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.12)
+project(project_signal_cpp LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(project_signal_tests cpp/tests/test.cpp)
+target_include_directories(project_signal_tests PRIVATE cpp/include)
+enable_testing()
+add_test(NAME project_signal_tests COMMAND project_signal_tests)
